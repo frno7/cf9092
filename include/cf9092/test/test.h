@@ -14,8 +14,7 @@
 #define TEST_INIT							\
 	struct cf9092_module module = { };				\
 	struct cf9092_event event = { };				\
-	struct cf9092_clk clk = { .d = 1 };				\
-	uint32_t clk_frequency = 4000000	/* Default */
+	struct cf9092_clk clk = { .d = 1 }
 
 #define ERROR(...)							\
 ({									\
@@ -91,11 +90,7 @@ static inline struct trace_args trace_args(const char *s)
 
 #define assign_CLK(module, event, clk, frequency)			\
 ({									\
-	clk_frequency = (frequency);					\
-	EVENT(event, *(module) = cf9092_init((struct cf9092_clk) {	\
-		.c = clk_frequency,					\
-		.d = 1							\
-	}));								\
+	EVENT(event, *(module) = cf9092_init());			\
 	(module)->debug.report = report;				\
 })
 

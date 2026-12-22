@@ -352,12 +352,9 @@ void cf9092_reset_l(struct cf9092_module *module,
 	module->state = (struct cf9092_state) { };
 }
 
-struct cf9092_module cf9092_init(
-	struct cf9092_clk clk)
+struct cf9092_module cf9092_init(void)
 {
 	BUILD_BUG_ON(sizeof(struct cf9092_regs) != 64);
 
-	return (struct cf9092_module) {
-		.clk = clk,
-	};
+	return (struct cf9092_module) { };
 }

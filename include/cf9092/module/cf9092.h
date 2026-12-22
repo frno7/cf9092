@@ -204,8 +204,6 @@ struct cf9092_event {
 struct cf9092_module;
 
 struct cf9092_module {
-	struct cf9092_clk clk;
-
 	struct cf9092_state {
 		struct cf9092_regs regs;
 
@@ -253,8 +251,7 @@ void cf9092_dma_rd16(struct cf9092_module *module,
 uint16_t cf9092_dma_wr16(struct cf9092_module *module,
 	struct cf9092_clk clk);
 
-struct cf9092_module cf9092_init(
-	struct cf9092_clk clk);
+struct cf9092_module cf9092_init(void);
 
 static inline struct cf9092_clk cf9092_clk_cd(
 	uint64_t c, uint64_t d)
